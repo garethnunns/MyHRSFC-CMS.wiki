@@ -1,7 +1,7 @@
-The site is currently hosted on [a 000webhost server](//myhrsfc.comxa.com) with the domain 'http://myhrsfc.co.uk/' and so to start using it there is no need to install it, however it may be a good idea to move it, because 000webhost:
+The site is currently hosted on a [000webhost server](//myhrsfc.comxa.com) with the domain 'http://myhrsfc.co.uk/' and so, to start using it there is no need to install it, however it may be a good idea to move it to a new server, because 000webhost:
 - is **slow**: large images (>200kb) take seconds to load, and it can vary how long they take to load based on the time of day
 - block Twitter, so things like [Twitter Cards](https://dev.twitter.com/cards/) don't work
-- don't support gzip
+- don't support [gzip](https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency/optimize-encoding-and-transfer)
 - try to add adverts to the page
 
 (*You get what you pay for*)
@@ -34,7 +34,7 @@ Then run this script on the new server.
 
 ### Copy
 
-Then copy all of the files from [the the project folder](https://github.com/garethnunns/MyHRSFC-CMS/) into the folder where you want the website to run, excluding:
+Clone [the project folder](https://github.com/garethnunns/MyHRSFC-CMS/) on your computer and transfer the files, over FTP or alike, into the folder where you want the website to run, excluding:
 - `Comp 4`
 - `old`
 - `scss`
@@ -45,7 +45,7 @@ Then copy all of the files from [the the project folder](https://github.com/gare
 
 ### Database login file
 
-This file is not included in the code, for obvious reasons. You will need to create a file named `secure.php` in `/includes`. This file needs to establish the PDO connection with the right settings. It also contains the reCAPTCHA secret key. It should look something like this for a MySQl database:
+This file is not included in the code repository, for obvious reasons. You will need to create a file named `secure.php` in `/includes`. This file needs to establish the PDO connection with the right settings. It also contains the reCAPTCHA secret key. It should look something like this for a MySQl database:
 
 ````
 <?php
@@ -65,13 +65,13 @@ This file is not included in the code, for obvious reasons. You will need to cre
 ?>
 ````
 
-#### Alternatively
+#### Optionally
 
 You could copy the old file to first [ensure the files work](#check-it-works) with the old database, then transfer over to using the new database you have just created, optional depending on how confident you are.
 
 ### Images
 
-The images folder needs to be chmod 0777 and this is the only folder which is dynamic: so you will need to copy the contents of the existing `/img` into the new `/img` (this will likely replace the files 
+The images folder needs to be chmod mode 0777 and this is the only folder which is dynamic: so you will need to copy the contents of the existing `/img` into the new `/img` (this will likely replace some of the files provided in the repository)
 
 ## Check it works
 
@@ -104,9 +104,9 @@ Things to do to check the site is working by trying to:
     - [the database user permissions](#create) are set correctly
     - your host allows you to make directories
 
-## Move over domain
+## Domain
 
-Providing all the checks went ok, you're ready to move [the domain](http://myhrsfc.co.uk/) over to point to the new site, this will be done from within the tools provided by the hosting provider.
+Providing all the checks went okay, you're ready to move [the domain](http://myhrsfc.co.uk/) over to point to the new site, this will be done from within the tools provided by the hosting provider.
 
 ## Well done!
 
