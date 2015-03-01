@@ -1,12 +1,12 @@
-The site is currently hosted on [a 000webhost server](myhrsfc.comxa.com) with the domain 'http://myhrsfc.co.uk/' and so to start using it there is no need to install it, however it may be a good idea to move it, because 000webhost:
+The site is currently hosted on [a 000webhost server](//myhrsfc.comxa.com) with the domain 'http://myhrsfc.co.uk/' and so to start using it there is no need to install it, however it may be a good idea to move it, because 000webhost:
 - is **slow**: large images (>200kb) take seconds to load, and it can vary how long they take to load based on the time of day
 - block Twitter, so things like [Twitter Cards](https://dev.twitter.com/cards/) don't work
 - don't support gzip
-- try and add adverts to the page
+- try to add adverts to the page
 
 (*You get what you pay for*)
 
-To move servers (or start from scratch again), you need to:
+To move servers (or start from scratch again), you need to: *(it is recommended you read all the instructions before starting)*
 
 ## Database
 
@@ -21,6 +21,8 @@ CREATE SCHEMA IF NOT EXISTS `myhrsfc` DEFAULT CHARACTER SET utf8 COLLATE utf8_ge
 USE `myhrsfc` ;
 ````
 Then further editing each reference to the database name, e.g. `` `myhrsfc`.`councillors_roles` ``, either removing it or changing it to the desired name.
+
+The database user you create needs to be able to SELECT, INSERT, UPDATE AND DELETE if you wish to limit the permissions, however without these, features of the site won't work.
 
 ### Populate
 
@@ -38,6 +40,8 @@ Then copy all of the files from [the the project folder](https://github.com/gare
 - `scss`
 - `.gitignore`
 - `README.md`
+
+***It is recommended you do this (as opposed to copying the files old server) as it is guaranteed to be stable, but this is optional.***
 
 ### Database login file
 
@@ -61,6 +65,51 @@ This file is not included in the code, for obvious reasons. You will need to cre
 ?>
 ````
 
-### Images folder
+#### Alternatively
 
-The images folder needs to be chmod 0777 and this is the only folder which is dynamic: so you will need to copy the contents of the existing `/img` into the new `/img`
+You could copy the old file to first [ensure the files work](#check-it-works) with the old database, then transfer over to using the new database you have just created, optional depending on how confident you are.
+
+### Images
+
+The images folder needs to be chmod 0777 and this is the only folder which is dynamic: so you will need to copy the contents of the existing `/img` into the new `/img` (this will likely replace the files 
+
+## Check it works
+
+Things to do to check the site is working by trying to:
+
+1. Access the homepage, if it fails to load:
+    - check the files were copied into the correct directory
+    - temporarily disable [the .htaccess file](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/.htaccess) (by renaming it) and see if the index works, if it does, try commenting out:
+        - `php_value auto_append_file none` (the line that stops 000webhost adding adverts)
+        - `php_flag zlib.output_compression On` and `php_value zlib.output_compression_level 5` as this module may not be installed (which is fine as gzip will probably work on the new domain)
+        - all other lines until you find the offending line and the site works again
+    - if a database error comes up check the:
+        - `includes/secure.php` has the right details in
+        - database exists with a third-party GUI like phpMyAdmin
+        - there is the required content in the tables
+2. Access sub pages, e.g. `/welcome` or `/events` (or `/events.html` - should go to the same place), if it doesn't work:
+    - check the host supports the mod_rewrite module
+    - check  [the .htaccess file](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/.htaccess) for the URL rewriting
+    - but other sub pages do work, it may be that there is a conflict between the alias and an existing file/folder in the root directory, e.g. check: `/[alias]` in FTP file browser
+3. Send a message with the contact form, if it fails check:
+    - `$recaptcha_secret` is defined in `/includes/secure.php`
+    - The host doesn't block requests to external servers, namely Google, required to validate the reCAPTCHA
+4. Login in to the admin, if you can't login, check:
+    - you are using the right details
+    - sessions are supported on the server
+    - there are users in the `councillors` table
+5. Load all the admin pages to check all the data is there (if it isn't then you may need to check you [populated it](#populate) correctly)
+6. Update councillor profile picture, this will check if you can upload files and if the image compression works, should it not work you may have to contact your new host or remove these features
+7. Add a page, check it appears, then update it, then delete it, should there be an issue, things to check:
+    - [the database user permissions](#create) are set correctly
+    - your host allows you to make directories
+
+## Move over domain
+
+Providing all the checks went ok, you're ready to move [the domain](http://myhrsfc.co.uk/) over to point to the new site, this will be done from within the tools provided by the hosting provider.
+
+## Well done!
+
+Hopefully all went well and the site continues to work. Update this guide with any new instructions for someone looking to perform the same task in future.
+
+**If these instructions were not fully clear or you need assistance, [contact Gareth Nunns](http://garethnunns.com/contact)**
