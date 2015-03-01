@@ -1,1 +1,1 @@
-[Gareth Nunns](//garethnunns.com) · 2015
+[Gareth Nunns](http://garethnunns.com) · 2015
