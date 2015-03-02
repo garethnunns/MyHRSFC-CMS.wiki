@@ -2,13 +2,13 @@ This guide walks you through how all the features of the site work.
 
 ## Login
 
-Logging in is simple:
+![](Guide-Login.png)
+
+**Logging in is simple:**
 
 1. Go to http://myhrsfc.co.uk/admin
 2. Fill in your email and password
 3. Click/tap the login button
-
-![](Guide-Login.png)
 
 ### Errors
 
@@ -28,3 +28,7 @@ Hence, make sure you are using the correct email and password
 			- On the list of councillors page
 		- Email the webmaster if you can't find it
 - You have forgotten your password: get the webmaster to reset your password
+
+## Messages
+
+![](Guide-Messages.png)
