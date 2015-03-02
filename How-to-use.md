@@ -1,4 +1,4 @@
-## How to use the site
+This guide walks you through how all the features of the site work.
 
 ## Login
 
