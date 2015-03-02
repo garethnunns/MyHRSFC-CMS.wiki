@@ -8,6 +8,8 @@ Logging in is simple:
 2. Fill in your email and password
 3. Click/tap the login button
 
+![](Guide-Login.png)
+
 Issues you may have:
 
 - The email address you are using doesn't work:
