@@ -10,7 +10,15 @@ Logging in is simple:
 
 ![](Guide-Login.png)
 
-Issues you may have:
+### Errors
+
+The only error message you can receive on this page is:
+
+> Incorrect email or password, please try again
+
+Hence, make sure you are using the correct email and password
+
+### Issues
 
 - The email address you are using doesn't work:
 	- The email field is case sensitive
