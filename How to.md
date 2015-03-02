@@ -1,3 +1,7 @@
+## How to use the site
+
+## Login
+
 Logging in is simple:
 
 1. Go to http://myhrsfc.co.uk/admin
