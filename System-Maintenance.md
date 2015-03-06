@@ -1,3 +1,9 @@
+# Introduction
+
+The system is largely PHP and MySQL, with all the files in [`/admin`](https://github.com/garethnunns/MyHRSFC-CMS/tree/master/admin) for updating the site and then everything is outputted by [`/index.php`](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/index.php), visible to the public. Almost all the styling is done with [SCSS](http://sass-lang.com/), which can be found in [the SCSS folder, `/scss`](https://github.com/garethnunns/MyHRSFC-CMS/tree/master/scss) and there is a little bit of JavaScript, using [the jQuery library](http://jquery.com/), which is used in the admin site mainly for making AJAX calls to update fields and on the public site for stylistic features mostly.
+
+# Installation
+
 The site is currently hosted on a [000webhost server](//myhrsfc.comxa.com) with the domain 'http://myhrsfc.co.uk/' and so, to start using it there is no need to install it, however it may be a good idea to move it to a new server, because 000webhost:
 - is **slow**: large images (>200kb) take seconds to load, and it can vary how long they take to load based on the time of day
 - block Twitter, so things like [Twitter Cards](https://dev.twitter.com/cards/) don't work
@@ -113,3 +119,9 @@ Providing all the checks went okay, you're ready to move [the domain](http://myh
 Hopefully all went well and the site continues to work. Update this guide with any new instructions for someone looking to perform the same task in future.
 
 **If these instructions were not fully clear or you need assistance, [contact Gareth Nunns](http://garethnunns.com/contact)**
+
+# Styling
+
+The styling of the site is done with [SCSS](http://sass-lang.com/) and you will need a SASS compiler that supports [Compass](http://compass-style.org/), [http://mhs.github.io/scout-app/](Scout) for instance, to compile the [SCSS files](https://github.com/garethnunns/MyHRSFC-CMS/tree/master/scss) into the [stylesheet](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/css/style.css). The [current compile settings](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/scss/compass.rb) shouldn't need to changed and take [`/scss/style.scss`](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/scss/style.scss), with the other SCSS files it imports and compiles it to the compressed [`/css/style.css` CSS file](https://github.com/garethnunns/MyHRSFC-CMS/tree/master/css).
+
+The compiler should be set to the project path of the [root of this repository](https://github.com/garethnunns/MyHRSFC-CMS) and use the [configuration file `/scss/config.rb`](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/scss/compass.rb).
