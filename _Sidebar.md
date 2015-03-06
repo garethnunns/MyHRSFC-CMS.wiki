@@ -5,5 +5,5 @@
 - [Messages](How to use#messages)
 
 [[System Maintenance]]
-- [Installation](System Maintence#Installation)
-- [Styling](System Maintence#Styling)
+- [Installation](System Maintenance#Installation)
+- [Styling](System Maintenance#Styling)
