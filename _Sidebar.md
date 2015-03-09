@@ -2,9 +2,9 @@
 
 [How to use the site](How to use)
 - [Login](How to use#login)
-- [Admin home page](How to use#admin home page)
+- [Admin home page](How to use#admin-home-page)
 	- [Messages](How to use#messages)
-	- [Profile](How to use#edit profile)
+	- [Profile](How to use#edit-profile)
 	- [Pages](How to use#pages)
 	- [Blog](How to use#blog)
 
