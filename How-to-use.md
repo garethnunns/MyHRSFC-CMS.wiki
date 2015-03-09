@@ -29,7 +29,7 @@ Hence, make sure you are using the correct email and password
 		- Email the webmaster if you can't find it
 - You have forgotten your password: get the webmaster to reset your password
 
-## Admin home page
+# Admin home page
 
 ![](Guide-Admin.png)
 
