@@ -8,7 +8,9 @@ The site is currently hosted on a [000webhost server](//myhrsfc.comxa.com) with 
 - is **slow**: large images (>200kb) take seconds to load, and it can vary how long they take to load based on the time of day
 - block Twitter, so things like [Twitter Cards](https://dev.twitter.com/cards/) don't work
 - don't support [gzip](https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency/optimize-encoding-and-transfer)
+- should there be a critical error with the htaccess file, every page redirects to a 000webhost 404
 - try to add adverts to the page
+- if there's a PHP error, it links to their hosting
 
 (*You get what you pay for*)
 

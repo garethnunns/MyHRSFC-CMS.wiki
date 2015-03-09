@@ -29,6 +29,42 @@ Hence, make sure you are using the correct email and password
 		- Email the webmaster if you can't find it
 - You have forgotten your password: get the webmaster to reset your password
 
+## Admin home page
+
+![](Guide-Admin.png)
+
 ## Messages
 
 ![](Guide-Messages.png)
+
+## Edit profile
+
+![](Guide-Profile.png)
+
+## Pages
+
+### Add a page
+
+![](Guide-Add-Page.png)
+
+### View your pages
+
+![](Guide-Pages.png)
+
+### Update a page
+
+![](Guide-Edit-Page.png)
+
+## Blog
+
+### Add a blog post
+
+![](Guide-Add-Blog.png)
+
+### View your posts
+
+![](Guide-Blog.png)
+
+### Update a post
+
+![](Guide-Edit-Blog.png)
