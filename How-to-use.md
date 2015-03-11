@@ -60,7 +60,6 @@ From here you can update all your details, this includes your:
 - Email address
 - Tutor
 - Subjects
-- Tutor
 - Biography
 
 As soon as you have finished editing an attribute, click away from it or go on to the next field and when the field that you were updaying has successfully been changed it will turn green.
@@ -79,9 +78,25 @@ This is a shortened version of your name: usually the first name or a nick name.
 
 ### Password
 
-This should be a secure password and to change it you must press the `Update Password »` button.
+This should be a secure password, consisting of 8 and 20 characters that contains both letters and numbers. To change it you must press the `Update Password »` button.
+
+### Tutor
+
+Select from the drop down list your current tutor, if it is not listed, please contact the webmaster.
+
+### Subjects
+
+The subjects that you are currently taking, which can be left blank or have a maximum number of 150 characters.
+
+### Biography
+
+A short summary of what you do on the council, can be left blank or up to 1000 characters.
 
 ## Pages
+
+All councillors can own their own pages on the website that they can add and update. The general attributes of a page you can edit are:
+
+![](Guide-Real-Page.png)
 
 ### Add a page
 
