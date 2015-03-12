@@ -94,17 +94,51 @@ A short summary of what you do on the council, can be left blank or up to 1000 c
 
 ## Pages
 
-All councillors can own their own pages on the website that they can add and update. The general attributes of a page you can edit are:
+All councillors can own their own pages on the website that they can add and update. 
 
-![](Guide-Real-Page.png)
+### View your pages
+
+![](Guide-Pages.png)
+
+On [`Manage Pages`](http://myhrsfc.co.uk/admin/pages.php) you will be able to see a list of all the pages you own. In the page column is a link to the public page and then there is the option to edit the page. Above the table is a link to add a page...
 
 ### Add a page
 
 ![](Guide-Add-Page.png)
 
-### View your pages
+The attributes you are setting relate to the public page like this:
 
-![](Guide-Pages.png)
+![](Guide-Real-Page.png)
+
+#### Title
+
+This is what is used in the masthead at the top of the page, it must be no great than 60 characters.
+
+#### Subtitle
+
+The text that is shown in grey next to the page title in the masthead, giving a brief catchline to the page in a maximum of 45 characters.
+
+*If both the title and subtitle are left blank then the masthead is not shown and the content fills the entire width of the page area - this is useful for things like a slider at the top of the page, etc.*
+
+#### Content
+
+The main content for the page, you can use MarkDown and functions. MarkDown is an easy to use language for writing webpages which is used all over the web, including this page. Clicking/tapping on the `MarkDown` text in the sidebar expands a list of all the basics, alternatively you can [read the entire syntax guide](http://daringfireball.net/projects/markdown/syntax) for full reference. Functions are written the webmaster to let you output various things like lists (e.g. { FAQs } to list all the frequently asked questions) or show pictures (e.g. { showImage(role) }). **Functions must be encased in curly brackets - *{ functionName }* - with only one function in each pair of brackets**. Some functions can take arguments and this should be explained how to use it in the description below the function.
+
+#### Sidebar
+
+This is the content that can go under your name. Functions and MarkDown can also be used here.
+
+#### Alias
+
+*to do*
+
+#### Page title
+
+*to do*
+
+#### Description and social image
+
+![](Guide-Facebook.png)
 
 ### Update a page
 
