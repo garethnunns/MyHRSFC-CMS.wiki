@@ -130,19 +130,27 @@ This is the content that can go under your name. Functions and MarkDown can also
 
 #### Alias
 
-*to do*
+The alias represents the link to the page, e.g. http://myhrsfc.co.uk/**404**, it must not already be an existing alias of another page and less than 60 characters, which are letters, numbers, underscores or dashes.
 
 #### Page title
 
-*to do*
+The page title is what appears as the name of the page in the browser, this can be left blank and it will adopt the value of title attribute, if you do define it, it must be less than 100 characters.
 
 #### Description and social image
 
+The description and social are used to customise the way the page appears when it is linked to across the web, for instance on Facebook:
+
 ![](Guide-Facebook.png)
+
+The description is a good way to provide a 'call to action' and incentivise people to visit your page, summing up its contents. Descriptions for pages are also a useful [part of SEO](http://blog.hubspot.com/marketing/how-to-write-meta-description-ht). You should aim to keep it fairly short, with no greater than 200 characters.
+
+The social image option provides a way to change the image associated with the page from the default group photo to one that represents the page. This could be a graphic used on the page or anything. The image must be stored on the website and the path you enter, which is less than 80 characters, should be absolute to the root of the website, for instance myhrsfc.co.uk`/img/year/2014/group.jpg`
 
 ### Update a page
 
 ![](Guide-Edit-Page.png)
+
+https://developers.facebook.com/tools/debug/og/object/
 
 ## Blog
 
