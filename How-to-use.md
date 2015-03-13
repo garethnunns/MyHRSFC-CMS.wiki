@@ -66,7 +66,7 @@ As soon as you have finished editing an attribute, click away from it or go on t
 
 ### Profile picture
 
-The profile picture must either be a JPEG, PNG or GIF and preferably square - anything taller than a 2:3 ratio isn't allowed. Any images larger than 100 pixels by 100 pixels are resized such that the width is 100 pixels. This resizing process can some times take a moment, so be patient if the new profile picture doesn't display immediately. The image is then stored as `/img/profiles/councillor[number].ext` and is then used around the site.
+The profile picture must either be a JPEG, PNG or GIF and preferably square - anything taller than a 2:3 ratio isn't allowed. Any images larger than 100 pixels by 100 pixels are resized such that the width is 100 pixels. This resizing process can some times take a moment, so be patient if the new profile picture doesn't display immediately. The image is then stored as `/img/profiles/councillor[number].[ext]` and is then used around the site.
 
 ### Name
 
@@ -100,7 +100,9 @@ All councillors can own their own pages on the website that they can add and upd
 
 ![](Guide-Pages.png)
 
-On [`Manage Pages`](http://myhrsfc.co.uk/admin/pages.php) you will be able to see a list of all the pages you own. In the page column is a link to the public page and then there is the option to edit the page. Above the table is a link to add a page...
+http://myhrsfc.co.uk/admin/pages.php
+
+On [`the Page Manager`](http://myhrsfc.co.uk/admin/pages.php) you will be able to see a list of all the pages you own. In the page column is a link to the public page and then there is the option to edit the page. Above the table is a link to add a page...
 
 ### Add a page
 
@@ -130,7 +132,7 @@ This is the content that can go under your name. Functions and MarkDown can also
 
 #### Alias
 
-The alias represents the link to the page, e.g. http://myhrsfc.co.uk/**404**, it must not already be an existing alias of another page and less than 60 characters, which are letters, numbers, underscores or dashes.
+The alias represents the link to the page, e.g. myhrsfc.co.uk/`welcome`, it must not already be an existing alias of another page and less than 60 characters, which are letters, numbers, underscores or dashes. If you wish to change this in the future, you will have to contact the webmaster, so ensure it is correct at creation. Aliases are usually just lowercase versions of the title, usually one word.
 
 #### Page title
 
@@ -150,7 +152,21 @@ The social image option provides a way to change the image associated with the p
 
 ![](Guide-Edit-Page.png)
 
-https://developers.facebook.com/tools/debug/og/object/
+Updating a page is largely very similar to creating a page, where as now you are just editing the existing attributes.
+
+#### Files
+
+In the sidebar, there is the expandable section to allow you to view any files associated with the page or to add new ones. This is mainly intended for images but you can also upload documents too. If there are files for the page, then they will to the file which can then be used in the page content, like so:
+
+`[link to file](/img/[page]/[file])`
+
+When adding a file, ensure you have saved any changes to the page before uploading the file as it will refresh the page and your edits will be lost. New files will overwrite old files that have the same name. Aim to upload files with meaningful names such that they make sense for future years.
+
+#### Updating description and social image
+
+If you have changed the description or social image, Facebook may use the details from when it was linked before, to get Facebook to fetch the new information, you need to use their [Open Graph Debugger](https://developers.facebook.com/tools/debug/og/object/) and press the `Fetch new scrape information`.
+
+Search engines will routinely check the pages on the site and will update the description they show in a matter of days.
 
 ## Blog
 
