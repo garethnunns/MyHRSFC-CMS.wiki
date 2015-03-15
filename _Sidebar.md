@@ -7,6 +7,7 @@
 		- [Profile](How to use#edit-profile)
 		- [Pages](How to use#pages)
 		- [Blog](How to use#blog)
+		- [Lists](How to use#lists)
 
 - [[System Maintenance]]
 	- [Installation](System Maintenance#installation)
