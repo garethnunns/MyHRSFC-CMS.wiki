@@ -206,7 +206,7 @@ Here you are just editing the details of the post you have already created.
 
 When updating a blog post, the updated date must be later than the current time of the post.
 
-## Updating lists
+## Lists
 
 These are all generally the same idea: adding items to a list and editing the existing list items. This is the validation of all the items that are added/edited:
 
