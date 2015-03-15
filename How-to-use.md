@@ -49,6 +49,10 @@ Once you have read/completed a message you can mark it as read, with the `Read Â
 
 If you wish to reply to the message, if they have left an email address, you can copy the email address on the page/email and forward the message that was sent to your email address to said email address.
 
+If you have never received any messages, you will see
+
+> You don't have any messages
+
 ## Edit profile
 
 ![](Guide-Profile.png)
@@ -102,7 +106,7 @@ All councillors can own their own pages on the website that they can add and upd
 
 http://myhrsfc.co.uk/admin/pages.php
 
-On [`the Page Manager`](http://myhrsfc.co.uk/admin/pages.php) you will be able to see a list of all the pages you own. In the page column is a link to the public page and then there is the option to edit the page. Above the table is a link to add a page...
+On [the Page Manager](http://myhrsfc.co.uk/admin/pages.php) you will be able to see a list of all the pages you own. In the page column is a link to the public page and then there is the option to edit the page. Above the table is a link to add a page...
 
 ### Add a page
 
@@ -170,14 +174,53 @@ Search engines will routinely check the pages on the site and will update the de
 
 ## Blog
 
-### Add a blog post
-
-![](Guide-Add-Blog.png)
+As a councillor you can write blog posts which are visible to visitors on [the blog page](http://myhrsfc.co.uk/blog). The purpose of the blog is to keep people updated with what the council is doing, this could be progress made on a policy, decisions made, about an event or anything.
 
 ### View your posts
 
 ![](Guide-Blog.png)
 
+http://myhrsfc.co.uk/admin/blogs.php
+
+Here you will see a list of all your existing blog posts, which you can then view, via the link in the 'Blog Post' column, or edit using the `Edit Â»` for the corresponding post.
+
+If you haven't written any posts yet, you will see this message.
+
+> You don't have any blog posts that you can edit, why not create a new one?
+
+### Add a blog post
+
+![](Guide-Add-Blog.png)
+
+http://myhrsfc.co.uk/admin/blog.php
+
+This is very similar to the process of [adding a page](#add-a-page), where the link is the alias.
+
+The post date allows you to back date your post or schedule it to post at a later time.
+
 ### Update a post
 
 ![](Guide-Edit-Blog.png)
+
+Here you are just editing the details of the post you have already created.
+
+When updating a blog post, the updated date must be later than the current time of the post.
+
+## Updating lists
+
+These are all generally the same idea: adding items to a list and editing the existing list items. This is the validation of all the items that are added/edited:
+
+Field | Max. length (characters) | Blank
+:--- | ---: | :---:
+Name of an A to Z item | 60 | No
+Description of an A to Z item | 2000 | No
+Question of FAQ | 100 | No
+Answer of FAQ | 2500 | No
+First form representative for a form | 80 | No
+Second form representative for a form | 80 | Yes
+Policy name | 60 | No
+Policy description | 1500 | Yes
+Society name | 60 | No
+Society leader's name | 60 | No
+Society leader's college ID | 10 | Yes
+Society description | 1000 | Yes
