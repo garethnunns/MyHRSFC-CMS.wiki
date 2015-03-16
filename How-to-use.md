@@ -224,3 +224,7 @@ Society name | 60 | No
 Society leader's name | 60 | No
 Society leader's college ID | 10 | Yes
 Society description | 1000 | Yes
+
+# Logging out
+
+When on a computer or large mobile device, from any page you can click/tap the `logout` button in masthead on the right-hand side. When on a small mobile device, go to the Admin home page, by tapping the `Admin »` button at the top of any other admin page and then tapping the `Logout` link.
