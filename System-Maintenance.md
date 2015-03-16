@@ -122,6 +122,83 @@ Hopefully all went well and the site continues to work. Update this guide with a
 
 **If these instructions were not fully clear or you need assistance, [contact Gareth Nunns](http://garethnunns.com/contact)**
 
+# How a page is outputted
+
+### Pseudocode of [index.php](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/index.php):
+
+*This does not include how blog posts are displayed to improve clarity, but they are generally the same*
+
+````
+set page = look up the page in the database (using the alias from the URL)
+if no page
+    set page = look up 404 page in database
+
+output HTML for top of head of page up to <title>
+if page->meta_title not blank
+    set  metatitle = page->meta_title
+else
+    set metatitle = page->title
+output metatitle then ' | MyHRSFC</title>' then other generic meta tags up to '<meta name="description" content="'
+if page->desc not blank
+    set desc = page->desc
+else
+    set desc = page->body
+if desc length > 150 characters
+    output first 150 characters of desc then '...'
+else
+    output desc
+
+/* for social meta tags generally */
+title = metatitle then ' - MyHRSFC'
+if desc length > 200 characters
+    description = first 197 characters of desc then '...'
+else
+    description = desc
+if page->social_img not blank
+    image = page->social_img
+else
+    image = current year's group image
+
+output head global content block
+output current year specific head
+output page->special_head
+
+output '</head><body lang="en" ontouchstart="">'
+
+output navigation bar for current page
+
+output '<div id="main">'
+
+output social global content block
+output sidewriting global content block
+
+output '<div id="content">'
+
+if page->title and page->subtitle not blank
+    output '<div id="masthead">'
+    output '<span class="head">' then page->title then '</span>'
+    output '<span class="subhead">' then page->subtitle then '</span>
+    output breadcrumbs for the page
+    output '</div>'
+````
+### Subroutines used
+
+#### Current group image
+
+*to do*
+
+#### Global content block
+
+*to do*
+
+#### Current head
+
+*to do*
+
+#### Navigation bar
+
+*to do*
+
 # Styling
 
 The styling of the site is done with [SCSS](http://sass-lang.com/) and you will need a SASS compiler that supports [Compass](http://compass-style.org/), [Scout](http://mhs.github.io/scout-app/) for instance, to compile the [SCSS files](https://github.com/garethnunns/MyHRSFC-CMS/tree/master/scss) into the [stylesheet](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/css/style.css). The [current compile settings](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/scss/compass.rb) shouldn't need to changed and take [`/scss/style.scss`](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/scss/style.scss), with the other SCSS files it imports and compiles it to the compressed [`/css/style.css` CSS file](https://github.com/garethnunns/MyHRSFC-CMS/tree/master/css).
