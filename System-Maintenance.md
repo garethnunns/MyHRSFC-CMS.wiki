@@ -129,6 +129,7 @@ Hopefully all went well and the site continues to work. Update this guide with a
 *This does not include how blog posts are displayed to improve clarity, but they are generally the same*
 
 ````
+include functions file which includes database connection
 set page = look up the page in the database (using the alias from the URL)
 if no page
     set page = look up 404 page in database
@@ -179,8 +180,32 @@ if page->title and page->subtitle not blank
     output '<span class="head">' then page->title then '</span>'
     output '<span class="subhead">' then page->subtitle then '</span>
     output breadcrumbs for the page
+    output '</div><div class="page-content '
+    if page->assoc_councillor or page->sidebar not blank
+        output 'hasaside'
+
+output page->body
+
+if page->title and page->subtitle not blank
+    output '<aside>'
+    if page->assoc_councillor not blank
+        output the page->assoc_councillor's details
+    if page->sidebar not blank
+        output page->sidebar
+    output '</aside><div class="clearfix"></div>'
     output '</div>'
+
+output '</div>'
+output '<div class="clearfix"></div><div class="shadow-main"></div>'
+output '</div>'
+
+output footer global content block
+
+close database connection
+
+output'</body></html>'
 ````
+
 ### Subroutines used
 
 #### Current group image
