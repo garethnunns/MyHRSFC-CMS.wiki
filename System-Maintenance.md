@@ -206,26 +206,54 @@ close database connection
 output'</body></html>'
 ````
 
-### Subroutines used
+# Functions
 
-#### Current group image
+## Common functions
 
-*to do*
+These are used both outputting the main public page and the admin pages
 
-#### Global content block
+### write($content)
 
-*to do*
+This is to parse MarkDown, the $content, and output it, also allowing all HTML tags. The MarkDown is parsed with [Parsedown](http://parsedown.org), a library distributed under the MIT License which has not edited.
 
-#### Current head
+### line($content)
 
-*to do*
+Again, using [Parsedown](http://parsedown.org), this is to parse MarkDown, however only allows inline tags and doesn't allow HTML tags to be used. This is useful for one liners, like bios or comments.
 
-#### Navigation bar
+### outputContent($body,$markdown = true)
 
-*to do*
+Output content, parsing functions, stored in the database, and optionally MarkDown too. To look up the function in the database, after it finds it encased in curly brackets, this function is used:
+
+````
+SELECT `name`,`content`
+FROM functions
+WHERE `name` = '[function name]'
+OR `name` LIKE '[function name](%'
+OR `name` LIKE '[function name] (%'
+````
+
+This finds it in the database even if it has arguments after its name in parentheses.
 
 # Styling
 
 The styling of the site is done with [SCSS](http://sass-lang.com/) and you will need a SASS compiler that supports [Compass](http://compass-style.org/), [Scout](http://mhs.github.io/scout-app/) for instance, to compile the [SCSS files](https://github.com/garethnunns/MyHRSFC-CMS/tree/master/scss) into the [stylesheet](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/css/style.css). The [current compile settings](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/scss/compass.rb) shouldn't need to changed and take [`/scss/style.scss`](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/scss/style.scss), with the other SCSS files it imports and compiles it to the compressed [`/css/style.css` CSS file](https://github.com/garethnunns/MyHRSFC-CMS/tree/master/css).
 
 The compiler should be set to the project path of the [root of this repository](https://github.com/garethnunns/MyHRSFC-CMS) and use the [configuration file `/scss/config.rb`](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/scss/compass.rb).
+
+## breakpoint($point)
+
+This is a function for adding width media queries for responsive design. It takes a point and outputs the corresponding width media query, i.e:
+
+````
+@include breakpoint(baby-bear) {
+    width: 100%;
+}
+
+// outputs...
+
+@media only screen and (max-width: 480px)  {
+    width: 100%;
+}
+````
+
+This can be nested like any other selector in SCSS. Names inspired by [Chris Coyier](https://css-tricks.com/naming-media-queries/)
