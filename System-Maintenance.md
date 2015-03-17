@@ -222,7 +222,7 @@ Again, using [Parsedown](http://parsedown.org), this is to parse MarkDown, howev
 
 ### outputContent($body,$markdown = true)
 
-Output content, parsing functions, stored in the database, and optionally MarkDown too. To look up the function in the database, after it finds it encased in curly brackets, this function is used:
+Output content, parsing functions, stored in the database, and optionally MarkDown too. To look up the function in the database, after it finds it encased in curly brackets, this query is used:
 
 ````
 SELECT `name`,`content`
@@ -232,7 +232,137 @@ OR `name` LIKE '[function name](%'
 OR `name` LIKE '[function name] (%'
 ````
 
-This finds it in the database even if it has arguments after its name in parentheses.
+This finds the function in the database, even if it has arguments after its name in parentheses.
+
+### outputCouncillor($id)
+
+Show the details of the councillor with the specified ID, using the query:
+
+````
+SELECT councillors.name, councillors.shortname, councillors.email, 
+councillors.bio, councillors.image, councillors_roles.rolename 
+FROM councillors, councillors_roles
+WHERE councillors.idcouncillors =  ?
+AND councillors.role = councillors_roles.idroles LIMIT 1
+````
+
+This is optimised for displaying in an `<aside>` but could be used elsewhere.
+
+### navBar($page=0)
+
+Outputs the whole header, including the navigation bar, with whichever page, where the page ID is $page, highlighted. It also outputs the logo if you need to change the path to that.
+
+It starts off by getting a list of all the parents (and their alias so they can be linked):
+````
+SELECT parents.*, pages.alias 
+FROM parents, pages 
+WHERE parents.idpages = pages.idpages
+ORDER BY parents.position
+````
+
+Then looks to see if that parent has any children, either pages or links:
+````
+SELECT nav.*, links.*, pages.alias, pages.title FROM nav
+LEFT JOIN links ON nav.idlinks = links.idlinks
+LEFT JOIN pages ON nav.idpages = pages.idpages
+WHERE nav.idparents = [parent id]
+ORDER BY position
+````
+
+If it does have children the dropdown menu is shown and the children listed. If the child is a link and has a colour defined, it's colour is looked up:
+````
+SELECT class FROM colours 
+WHERE idcolours = [child's colour ID]
+````
+
+### breadcrumbs($page,$blog=null)
+
+This is to output the breadcrumbs that appear on each page, in the form `home / ([parent] /) [page]', where the page has the specified $page ID. If a the $page is a parent then only the page needs to be shown and if it is a child then the parent and the child need to be shown. All the bits of text are links to the corresponding page. If the item appears in the nav more than once, then it is just displayed as `home / [page]`. To look up the page in the nav table and in the parents table, this query is executed:
+````
+SELECT parents.name, child.alias AS childAlias, parent.alias AS parentAlias
+FROM nav -- child nav element
+LEFT JOIN parents ON nav.idparents=parents.idparents
+LEFT JOIN pages child ON nav.idpages=child.idpages -- for page alias
+LEFT JOIN pages parent ON parents.idpages=parent.idpages -- for parent alias
+WHERE nav.idpages = $page
+
+UNION -- for those only in parents table
+
+SELECT name, null, pages.alias
+FROM parents, pages
+WHERE parents.idpages = $page
+AND parents.idpages = pages.idpages
+````
+
+If it is a blog post, then it just takes the form `home / blog / post` where post just links to the provided alias in $blog.
+
+### globalContentBlock($name)
+
+Outputs the global content block with the corresponding $name, selecting it from the database like so:
+````
+SELECT `content` FROM gcb
+WHERE `name` = $name LIMIT 1
+````
+
+### currentHead()
+
+Returns the latest year specific `<head>` data, using the query:
+````
+SELECT specialhead FROM settings 
+WHERE year = (SELECT MAX(year) FROM settings)
+LIMIT 1
+````
+
+### currentEmail()
+
+Returns the latest group email address, using this query:
+````
+SELECT email FROM settings 
+WHERE year = (SELECT MAX(year) FROM settings)
+LIMIT 1
+````
+
+### currentYear()
+
+Returns the current year of the settings in the database, using this query:
+````
+SELECT year FROM settings 
+WHERE year = (SELECT MAX(year) FROM settings)
+LIMIT 1
+````
+
+### outputBlog($page=1)
+
+Outputs a list of blog posts, starting at the page, indexed to 1, specified in $page, requested with the query:
+````
+SELECT blog.*, councillors.name, councillors.image AS profile, councillors_roles.rolename
+FROM blog
+LEFT JOIN councillors ON blog.assoc_councillor = councillors.idcouncillors
+LEFT JOIN councillors_roles ON councillors_roles.idroles = councillors.role
+WHERE blog.active
+AND blog.date < NOW() -- has been posted
+OR (NOT blog.updated OR blog.updated < NOW()) -- not updated or updated passed
+ORDER BY (CASE WHEN blog.updated IS NULL THEN blog.date ELSE blog.updated END) DESC
+LIMIT 5
+````
+If the page is greater than 1, then the limit is offset:
+````
+OFFSET ($page-1)*5;
+````
+
+And for the page navigation at the bottom of the list, the total number of posts must be known, so this query is used:
+````
+SELECT count(*) AS total FROM blog 
+WHERE blog.active 
+AND blog.date < NOW() OR (NOT blog.updated OR blog.updated < NOW())
+````
+
+### sendMessage($name,$email,$counc,$subject,$message)
+
+Sends and stores the inputted message, with the query:
+````
+INSERT INTO contact VALUES (null,$name,$email,:$ounc,$subject,$message,0)
+````
 
 # Styling
 
@@ -256,4 +386,4 @@ This is a function for adding width media queries for responsive design. It take
 }
 ````
 
-This can be nested like any other selector in SCSS. Names inspired by [Chris Coyier](https://css-tricks.com/naming-media-queries/)
+This can be nested like any other selector in SCSS. Names inspired by [Chris Coyier](https://css-tricks.com/naming-media-queries/).
