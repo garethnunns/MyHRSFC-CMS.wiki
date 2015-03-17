@@ -210,7 +210,7 @@ output'</body></html>'
 
 ## Common functions
 
-These are used both outputting the main public page and the admin pages
+These are used both outputting the main public page and the admin pages, stored in [`/includes/common.php`](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/includes/common.php).
 
 ### write($content)
 
@@ -277,7 +277,7 @@ WHERE idcolours = [child's colour ID]
 
 ### breadcrumbs($page,$blog=null)
 
-This is to output the breadcrumbs that appear on each page, in the form `home / ([parent] /) [page]', where the page has the specified $page ID. If a the $page is a parent then only the page needs to be shown and if it is a child then the parent and the child need to be shown. All the bits of text are links to the corresponding page. If the item appears in the nav more than once, then it is just displayed as `home / [page]`. To look up the page in the nav table and in the parents table, this query is executed:
+This is to output the breadcrumbs that appear on each page, in the form `home / ([parent] /) [page]`, where the page has the specified $page ID. If a the $page is a parent then only the page needs to be shown and if it is a child then the parent and the child need to be shown. All the bits of text are links to the corresponding page. If the item appears in the nav more than once, then it is just displayed as `home / [page]`. To look up the page in the nav table and in the parents table, this query is executed:
 ````
 SELECT parents.name, child.alias AS childAlias, parent.alias AS parentAlias
 FROM nav -- child nav element
@@ -362,6 +362,77 @@ AND blog.date < NOW() OR (NOT blog.updated OR blog.updated < NOW())
 Sends and stores the inputted message, with the query:
 ````
 INSERT INTO contact VALUES (null,$name,$email,:$ounc,$subject,$message,0)
+````
+
+## Admin functions
+
+These are functions that are only used on the admin pages, found in [`/admin/functions.php`](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/admin/functions.php).
+
+### sudoOnly($allowed)
+
+If the boolean $allowed is false, then the user is redirected to the admin home page.
+
+### uploadProfilePic($picture,$id)
+
+Uploaded the picture file provided in $picture and sets it to the user with the corresponding $id. To update the database with the new location of the image, this query is used:
+````
+UPDATE councillors 
+SET image = [image path]
+WHERE idcouncillors = $id
+````
+
+### cryptPassword($password)
+
+Returns the encrypted string of the $password.
+
+### pageExists($pageid)
+
+Checks to see if a page with the id $pageid exists and returns the alias if it does, otherwise it returns false. It looks it up in the database with this SQL:
+````
+SELECT alias FROM pages WHERE idpages = $pageid
+````
+
+### validAlias($name,$alias)
+
+Checks it is a valid string (using `validString($name,$alias)`), then makes sure the provided $alias doesn't have any unsafe URL characters, only allowing letters, numbers, underscores and dashes, returning true or false.
+
+### validString($name,$string)
+
+Basic string length validation based on the field name, $name, and the length of the inputted string, $string. The fields are defined like this within the function:
+
+`$fields['field name'] = array(max length, min length - optional)`
+
+Setting the maximum and minimum length for that field. The default is set to:
+
+`$default = array(60,0); // max, min`
+
+Which could be changed in future. The function returns true or false depending whether it is in the bounds.
+
+### validProgress($progress)
+
+Checks whether the submitted $progess is between 0 and 100, returning true or false accordingly.
+
+### validInitials($initials,$current=null)
+
+Verifying the inputted $initials are 3 letters and that those initials aren't already used in the tutors table, to do so, this query is executed:
+
+`SELECT name FROM tutors WHERE initials = $initials`
+
+And if it is that the initials are being updated, and so potentially the same value as the current initials are being submitted, and when the $current initials are the same as the submitted $initials, this is added to the end of the query, just to check:
+
+`LIMIT 1, 1`
+
+The function returns true if the $initials are 3 letter and doesn't already appear in the database, otherwise returns false.
+
+### validEmail($email,$id=null)
+
+Returns true or false, if the $email is a valid councillor email string (using `validString('councillor email',$email)`), the $email is a valid email address and that another user doesn't already have that $email:
+````
+SELECT name FROM councillors WHERE email = $email
+````
+If the councillor is updating their email, they may submit the same email as what is stored in the database, and so if the $id is set, then this is added to the end of the query:
+````
+AND idcouncillors <> :id
 ````
 
 # Styling
