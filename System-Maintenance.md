@@ -1,4 +1,4 @@
-# Introduction
+# Overview
 
 The system is largely PHP and MySQL, with all the files in [`/admin`](https://github.com/garethnunns/MyHRSFC-CMS/tree/master/admin) for updating the site and then everything is outputted by [`/index.php`](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/index.php), visible to the public. Almost all the styling is done with [SCSS](http://sass-lang.com/), which can be found in [the SCSS folder, `/scss`](https://github.com/garethnunns/MyHRSFC-CMS/tree/master/scss) and there is a little bit of JavaScript, using [the jQuery library](http://jquery.com/), which is used in the admin site mainly for making AJAX calls to update fields and on the public site for stylistic features mostly.
 
