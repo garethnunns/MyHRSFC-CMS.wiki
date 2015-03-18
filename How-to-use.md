@@ -1,4 +1,4 @@
-This guide walks you through how all the features of the site work.
+This guide walks you through how all the features of the site work, more in depth descriptions of how the system, including how to install, can be found in [the system maintenance section](System-Maintenance).
 
 ## Login
 
