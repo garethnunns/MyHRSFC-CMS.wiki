@@ -543,7 +543,7 @@ The compiler should be set to the project path of the [root of this repository](
 
 Found at the top of [`/scss/style.scss`](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/scss/style.scss) are the functions and variables
 
-#### Functions
+### Functions
 
 This is a function for adding width media queries for responsive design. It takes a point and outputs the corresponding width media query, i.e:
 
@@ -567,7 +567,7 @@ Then other compass functions are imported:
 @import "compass/utilities/general/clearfix";
 ````
 
-#### Variables
+### Variables
 
 The main colours that are used in the site are stored in variables:
 
