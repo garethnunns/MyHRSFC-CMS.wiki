@@ -24,7 +24,7 @@ To move servers (or start from scratch again), you need to: *(it is recommended 
 
 To create the database, you will need to run the [database creation script](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/Comp%204/Database.sql). You may want to change/remove the database name, this would involve changing/removing line 5 & 6:
 
-````
+````sql
 CREATE SCHEMA IF NOT EXISTS `myhrsfc` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci ;
 USE `myhrsfc` ;
 ````
@@ -55,7 +55,7 @@ Clone [the project folder](https://github.com/garethnunns/MyHRSFC-CMS/) on your 
 
 This file is not included in the code repository, for obvious reasons. You will need to create a file named `secure.php` in `/includes`. This file needs to establish the PDO connection with the right settings. It also contains the reCAPTCHA secret key. It should look something like this for a MySQl database:
 
-````
+````php
 <?php
 	$database = '[database name]';
 	$username = '[database user username]';
@@ -224,7 +224,7 @@ Again, using [Parsedown](http://parsedown.org), this is to parse MarkDown, howev
 
 Output content, parsing functions, stored in the database, and optionally MarkDown too. To look up the function in the database, after it finds it encased in curly brackets, this query is used:
 
-````
+````sql
 SELECT `name`,`content`
 FROM functions
 WHERE `name` = '[function name]'
@@ -238,7 +238,7 @@ This finds the function in the database, even if it has arguments after its name
 
 Show the details of the councillor with the specified ID, using the query:
 
-````
+````sql
 SELECT councillors.name, councillors.shortname, councillors.email, 
 councillors.bio, councillors.image, councillors_roles.rolename 
 FROM councillors, councillors_roles
@@ -253,7 +253,7 @@ This is optimised for displaying in an `<aside>` but could be used elsewhere.
 Outputs the whole header, including the navigation bar, with whichever page, where the page ID is $page, highlighted. It also outputs the logo if you need to change the path to that.
 
 It starts off by getting a list of all the parents (and their alias so they can be linked):
-````
+````sql
 SELECT parents.*, pages.alias 
 FROM parents, pages 
 WHERE parents.idpages = pages.idpages
@@ -261,7 +261,7 @@ ORDER BY parents.position
 ````
 
 Then looks to see if that parent has any children, either pages or links:
-````
+````sql
 SELECT nav.*, links.*, pages.alias, pages.title FROM nav
 LEFT JOIN links ON nav.idlinks = links.idlinks
 LEFT JOIN pages ON nav.idpages = pages.idpages
@@ -270,7 +270,7 @@ ORDER BY position
 ````
 
 If it does have children the dropdown menu is shown and the children listed. If the child is a link and has a colour defined, it's colour is looked up:
-````
+````sql
 SELECT class FROM colours 
 WHERE idcolours = [child's colour ID]
 ````
@@ -278,7 +278,7 @@ WHERE idcolours = [child's colour ID]
 ### breadcrumbs($page,$blog=null)
 
 This is to output the breadcrumbs that appear on each page, in the form `home / ([parent] /) [page]`, where the page has the specified $page ID. If a the $page is a parent then only the page needs to be shown and if it is a child then the parent and the child need to be shown. All the bits of text are links to the corresponding page. If the item appears in the nav more than once, then it is just displayed as `home / [page]`. To look up the page in the nav table and in the parents table, this query is executed:
-````
+````sql
 SELECT parents.name, child.alias AS childAlias, parent.alias AS parentAlias
 FROM nav -- child nav element
 LEFT JOIN parents ON nav.idparents=parents.idparents
@@ -299,7 +299,7 @@ If it is a blog post, then it just takes the form `home / blog / post` where pos
 ### globalContentBlock($name)
 
 Outputs the global content block with the corresponding $name, selecting it from the database like so:
-````
+````sql
 SELECT `content` FROM gcb
 WHERE `name` = $name LIMIT 1
 ````
@@ -307,7 +307,7 @@ WHERE `name` = $name LIMIT 1
 ### currentHead()
 
 Returns the latest year specific `<head>` data, using the query:
-````
+````sql
 SELECT specialhead FROM settings 
 WHERE year = (SELECT MAX(year) FROM settings)
 LIMIT 1
@@ -316,7 +316,7 @@ LIMIT 1
 ### currentEmail()
 
 Returns the latest group email address, using this query:
-````
+````sql
 SELECT email FROM settings 
 WHERE year = (SELECT MAX(year) FROM settings)
 LIMIT 1
@@ -325,7 +325,7 @@ LIMIT 1
 ### currentYear()
 
 Returns the current year of the settings in the database, using this query:
-````
+````sql
 SELECT year FROM settings 
 WHERE year = (SELECT MAX(year) FROM settings)
 LIMIT 1
@@ -334,7 +334,7 @@ LIMIT 1
 ### outputBlog($page=1)
 
 Outputs a list of blog posts, starting at the page, indexed to 1, specified in $page, requested with the query:
-````
+````sql
 SELECT blog.*, councillors.name, councillors.image AS profile, councillors_roles.rolename
 FROM blog
 LEFT JOIN councillors ON blog.assoc_councillor = councillors.idcouncillors
@@ -346,12 +346,12 @@ ORDER BY (CASE WHEN blog.updated IS NULL THEN blog.date ELSE blog.updated END) D
 LIMIT 5
 ````
 If the page is greater than 1, then the limit is offset:
-````
+````sql
 OFFSET ($page-1)*5;
 ````
 
 And for the page navigation at the bottom of the list, the total number of posts must be known, so this query is used:
-````
+````sql
 SELECT count(*) AS total FROM blog 
 WHERE blog.active 
 AND blog.date < NOW() OR (NOT blog.updated OR blog.updated < NOW())
@@ -360,7 +360,7 @@ AND blog.date < NOW() OR (NOT blog.updated OR blog.updated < NOW())
 ### sendMessage($name,$email,$counc,$subject,$message)
 
 Sends and stores the inputted message, with the query:
-````
+````sql
 INSERT INTO contact VALUES (null,$name,$email,:$ounc,$subject,$message,0)
 ````
 
@@ -375,7 +375,7 @@ If the boolean $allowed is false, then the user is redirected to the admin home 
 ### uploadProfilePic($picture,$id)
 
 Uploaded the picture file provided in $picture and sets it to the user with the corresponding $id. To update the database with the new location of the image, this query is used:
-````
+````sql
 UPDATE councillors 
 SET image = [image path]
 WHERE idcouncillors = $id
@@ -388,7 +388,7 @@ Returns the encrypted string of the $password.
 ### pageExists($pageid)
 
 Checks to see if a page with the id $pageid exists and returns the alias if it does, otherwise it returns false. It looks it up in the database with this SQL:
-````
+````sql
 SELECT alias FROM pages WHERE idpages = $pageid
 ````
 
@@ -400,11 +400,15 @@ Checks it is a valid string (using `validString($name,$alias)`), then makes sure
 
 Basic string length validation based on the field name, $name, and the length of the inputted string, $string. The fields are defined like this within the function:
 
-`$fields['field name'] = array(max length, min length - optional)`
+````php
+$fields['field name'] = array(max length, min length - optional)
+````
 
 Setting the maximum and minimum length for that field. The default is set to:
 
-`$default = array(60,0); // max, min`
+````php
+$default = array(60,0); // max, min
+````
 
 Which could be changed in future. The function returns true or false depending whether it is in the bounds.
 
@@ -416,24 +420,118 @@ Checks whether the submitted $progess is between 0 and 100, returning true or fa
 
 Verifying the inputted $initials are 3 letters and that those initials aren't already used in the tutors table, to do so, this query is executed:
 
-`SELECT name FROM tutors WHERE initials = $initials`
+````sql
+SELECT name FROM tutors WHERE initials = $initials
+````
 
 And if it is that the initials are being updated, and so potentially the same value as the current initials are being submitted, and when the $current initials are the same as the submitted $initials, this is added to the end of the query, just to check:
 
-`LIMIT 1, 1`
+````sql
+LIMIT 1, 1
+````
 
 The function returns true if the $initials are 3 letter and doesn't already appear in the database, otherwise returns false.
 
 ### validEmail($email,$id=null)
 
 Returns true or false, if the $email is a valid councillor email string (using `validString('councillor email',$email)`), the $email is a valid email address and that another user doesn't already have that $email:
-````
+````sql
 SELECT name FROM councillors WHERE email = $email
 ````
 If the councillor is updating their email, they may submit the same email as what is stored in the database, and so if the $id is set, then this is added to the end of the query:
-````
+````sql
 AND idcouncillors <> :id
 ````
+
+### getIDfromEmail($email)
+
+Returns the ID of the councillor who has has the corresponding $email, using the query:
+````sql
+SELECT idcouncillors FROM councillors WHERE email = $email
+````
+Returns false if councillor not found.
+
+### messageCount($user)
+
+Returns the number of unread messages for the councillor with the ID $user:
+````sql
+SELECT COUNT(*) AS count FROM contact 
+WHERE (assoc_councillor = $user OR assoc_councillor = 0)
+AND NOT complete
+````
+
+### addTutor($initials,$name)
+
+Add a tutor to the database with the $initials and $name. This is added using the query:
+````sql
+INSERT INTO tutors(initials,name) VALUES ($initials,$name)
+````
+
+### addRole($role)
+
+Adds a role for councillors into the database, like so:
+````sql
+INSERT INTO councillors_roles (rolename) VALUES ($role)
+````
+
+### isSpecial($alias)
+
+Return true or false whether the $alias is a special page that can't have it's name changed or whether the $alias is the same as the name of a folder in root directory.
+
+### roleSelect($id)
+
+Outputs a list of all the councillor roles as `<option>`s for use in a `<select>` and has the role with the $id selected, selected with:
+```sql
+SELECT * FROM councillors_roles ORDER BY rolename
+```
+For example, one row:
+````html
+<option value="10" selected>Webmaster</option>
+````
+
+### tutorSelect($tutor)
+
+Outputs a list of `<option>`s with all the tutors for use in a `<select>` and has the tutor with the initials $tutor selected:
+```sql
+SELECT * FROM tutors ORDER BY name
+```
+E.g. for one row:
+````html
+<option value="ADC" title="ADC" >David Cumming</option>
+````
+
+### councSelect($counc)
+
+Outputs a list of `<option>`s with all the councillors, both active and inactive, for use in a `<select>` and has the councillor with the ID $counc selected:
+```sql
+SELECT * FROM councillors ORDER BY active DESC, name
+```
+For example:
+````html
+<option value="1" >Gareth Nunns</option>
+````
+
+### colourSelect($col)
+
+Outputs a list of `<option>`s with all the colours for use in a `<select>` and has the colour with the ID $col selected, queried with:
+```sql
+SELECT * FROM colours ORDER BY name
+```
+For example:
+````html
+<option value="2" title="CSS class: .lg" >Little green</option>
+````
+
+### isColour($col)
+
+Returns true or false if the colours is found in the database, or it is 0 (no colour has been set), using the query:
+```sql
+SELECT COUNT(*) AS count FROM colours WHERE idcolours = $col
+```
+
+### markDownInstructions()
+
+Outputs a list of instructions on how to write MarkDown to help councillors to write content.
 
 # Styling
 
@@ -445,7 +543,7 @@ The compiler should be set to the project path of the [root of this repository](
 
 This is a function for adding width media queries for responsive design. It takes a point and outputs the corresponding width media query, i.e:
 
-````
+````scss
 @include breakpoint(baby-bear) {
     width: 100%;
 }
