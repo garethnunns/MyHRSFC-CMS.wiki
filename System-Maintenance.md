@@ -539,7 +539,11 @@ The styling of the site is done with [SCSS](http://sass-lang.com/) and you will 
 
 The compiler should be set to the project path of the [root of this repository](https://github.com/garethnunns/MyHRSFC-CMS) and use the [configuration file `/scss/config.rb`](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/scss/compass.rb).
 
-## breakpoint($point)
+## Functions and variables
+
+Found at the top of [`/scss/style.scss`](https://github.com/garethnunns/MyHRSFC-CMS/blob/master/scss/style.scss) are the functions and variables
+
+#### Functions
 
 This is a function for adding width media queries for responsive design. It takes a point and outputs the corresponding width media query, i.e:
 
@@ -556,3 +560,24 @@ This is a function for adding width media queries for responsive design. It take
 ````
 
 This can be nested like any other selector in SCSS. Names inspired by [Chris Coyier](https://css-tricks.com/naming-media-queries/).
+
+Then other compass functions are imported:
+````scss
+@import "compass/css3";
+@import "compass/utilities/general/clearfix";
+````
+
+#### Variables
+
+The main colours that are used in the site are stored in variables:
+
+````scss
+$black: #555;
+$grey: #eaeaea;
+
+$link: #556A7F;
+
+$red: #DF3A5A;
+$green: #3ADF5B;
+$blue: #6799c8;
+````
