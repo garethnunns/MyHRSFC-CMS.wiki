@@ -15,4 +15,4 @@
 	- [Installation](System Maintenance#installation)
 	- [How a page works](System-Maintenance#how-a-page-is-outputted)
 	- [Styling](System Maintenance#styling)
-	- [Function](System Maintenance#functions)
+	- [Functions](System Maintenance#functions)
