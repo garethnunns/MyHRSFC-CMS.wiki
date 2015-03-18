@@ -8,7 +8,11 @@
 		- [Pages](How to use#pages)
 		- [Blog](How to use#blog)
 		- [Lists](How to use#lists)
+	- [Logout](How to use#logging-out)
 
 - [[System Maintenance]]
+	- [Overview](System-Maintenance#overview)
 	- [Installation](System Maintenance#installation)
+	- [How a page works](System-Maintenance#how-a-page-is-outputted)
 	- [Styling](System Maintenance#styling)
+	- [Function](System Maintenance#functions)
