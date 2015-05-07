@@ -4,15 +4,7 @@ The system is largely PHP and MySQL, with all the files in [`/admin`](https://gi
 
 # Installation
 
-The site is currently hosted on a [000webhost server](//myhrsfc.comxa.com) with the domain 'http://myhrsfc.co.uk/' and so, to start using it there is no need to install it, however it may be a good idea to move it to a new server, because 000webhost:
-- is **slow**: large images (>200kb) take seconds to load, and it can vary how long they take to load based on the time of day
-- block Twitter, so things like [Twitter Cards](https://dev.twitter.com/cards/) don't work
-- don't support [gzip](https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency/optimize-encoding-and-transfer)
-- should there be a critical error with the htaccess file, every page redirects to a 000webhost 404
-- try to add adverts to the page
-- if there's a PHP error, it links to their hosting
-
-(*You get what you pay for*)
+The site moved from a 000webhost server with a domain registered from 1&1 in May 2015, to [Primexeon](http://primexeon.com) with a domain registered through [Public Domain Registry (PDR-IN)](http://www.publicdomainregistry.com/) - this should help with speed and SEO. This is all currently set up and registered with [Gareth Nunns](http://garethnunns.com) and you will need to contact him for FTP details or for help transferring it.
 
 To move servers (or start from scratch again), you need to: *(it is recommended you read all the instructions before starting)*
 
