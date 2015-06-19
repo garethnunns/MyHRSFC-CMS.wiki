@@ -10,6 +10,10 @@ To move servers (or start from scratch again), you need to: *(it is recommended 
 
 ## Database
 
+![](Database.png)
+
+*Database design*
+
 ### Create
 
 *You may be able to skip this step, see [populate](#populate)*
